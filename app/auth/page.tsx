@@ -27,7 +27,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Logo/Brand */}
         <motion.div
@@ -37,7 +37,7 @@ export default function AuthPage() {
         >
           <div className="inline-flex items-center gap-3 text-white">
             <PiggyBank className="w-12 h-12" />
-            <h1 className="text-4xl font-bold">Round-Up Savings</h1>
+            <h1 className="text-4xl font-bold">Smart Finance Hub</h1>
           </div>
         </motion.div>
 
