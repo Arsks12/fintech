@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  --foreground-rgb: 17, 24, 39;
+  --background-start-rgb: 249, 250, 251;
+  --background-end-rgb: 243, 244, 246;
+}
+
+.dark {
   --foreground-rgb: 255, 255, 255;
   --background-start-rgb: 17, 24, 39;
   --background-end-rgb: 31, 41, 55;
@@ -10,14 +16,29 @@
 
 body {
   color: rgb(var(--foreground-rgb));
+  transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* Light theme gradient */
+body:not(.dark) {
   background: linear-gradient(
-      135deg,
-      rgb(79, 70, 229) 0%,
-      rgb(147, 51, 234) 50%,
-      rgb(219, 39, 119) 100%
-    );
+    135deg,
+    rgb(165, 180, 252) 0%,
+    rgb(192, 132, 252) 50%,
+    rgb(251, 207, 232) 100%
+  );
   background-attachment: fixed;
-  min-height: 100vh;
+}
+
+/* Dark theme gradient */
+body.dark {
+  background: linear-gradient(
+    135deg,
+    rgb(79, 70, 229) 0%,
+    rgb(147, 51, 234) 50%,
+    rgb(219, 39, 119) 100%
+  );
+  background-attachment: fixed;
 }
 
 @layer utilities {
@@ -26,33 +47,55 @@ body {
   }
 }
 
-/* Custom Scrollbar - Dark Theme */
+/* Custom Scrollbar - Both Themes */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(17, 24, 39, 0.5);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 10px;
 }
 
+body:not(.dark) ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(147, 51, 234, 0.7);
+  background: rgba(147, 51, 234, 0.6);
   border-radius: 10px;
-  border: 2px solid rgba(17, 24, 39, 0.5);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(147, 51, 234, 0.9);
+  background-clip: padding-box;
 }
 
-/* Ensure all text is visible */
+/* Ensure proper text colors */
 * {
   color: inherit;
 }
 
-/* Better contrast for input fields */
+/* Input fields with theme support */
 input, textarea, select {
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+body:not(.dark) input,
+body:not(.dark) textarea,
+body:not(.dark) select {
+  color: rgb(17, 24, 39);
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
   color: rgb(17, 24, 39);
 }

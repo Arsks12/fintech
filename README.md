@@ -42,7 +42,8 @@ A comprehensive personal finance management platform built with **Next.js 14**, 
 
 ### 🎨 Design & UX
 - **🌈 Beautiful Gradients**: Modern color schemes throughout
-- **🎭 Smooth Animations**: Framer Motion powered transitions
+- **� Dark/Light Mode**: Toggle between themes with smooth transitions
+- **�🎭 Smooth Animations**: Framer Motion powered transitions
 - **📱 Fully Responsive**: Perfect on desktop, tablet, and mobile
 - **💾 Auto-Save**: Real-time persistence with localStorage
 - **⚡ Fast Performance**: Next.js 14 optimizations

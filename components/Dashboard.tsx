@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Wallet, PiggyBank, TrendingUp, DollarSign, RotateCcw, LogOut, Repeat } from "lucide-react";
+import { Wallet, PiggyBank, TrendingUp, DollarSign, RotateCcw, LogOut, Repeat, Sun, Moon } from "lucide-react";
 import { createUserStore, formatCurrency } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
+import { useTheme } from "@/lib/theme";
 import { useMemo, useState } from "react";
 import BalanceCard from "./BalanceCard";
 import TransactionForm from "./TransactionForm";
@@ -15,6 +16,7 @@ import WithdrawModal from "./WithdrawModal";
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<"roundup" | "subscriptions">("roundup");
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
   
@@ -84,6 +86,19 @@ export default function Dashboard() {
               <p className="text-white/80 text-sm">Welcome back,</p>
               <p className="text-white font-bold">{user?.name}</p>
             </div>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={toggleTheme}
+              className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 text-white font-semibold rounded-lg transition-all"
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </motion.button>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
