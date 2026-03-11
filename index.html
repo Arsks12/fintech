@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round-Up Savings Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Round-Up Savings Simulator</h1>
+            <p class="subtitle">Save spare change automatically with every transaction</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Account Balances -->
+            <div class="balance-section">
+                <div class="balance-card main-account">
+                    <div class="balance-icon">🏦</div>
+                    <div class="balance-info">
+                        <h3>Main Account</h3>
+                        <p class="balance-amount" id="mainBalance">$1,000.00</p>
+                    </div>
+                </div>
+
+                <div class="balance-card piggy-bank">
+                    <div class="balance-icon">🐷</div>
+                    <div class="balance-info">
+                        <h3>Virtual Piggy Bank</h3>
+                        <p class="balance-amount" id="piggyBalance">$0.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction Input -->
+            <div class="transaction-section">
+                <h2>Make a Transaction</h2>
+                <div class="transaction-form">
+                    <div class="form-group">
+                        <label for="amount">Amount to Spend</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Optional)</label>
+                        <input type="text" id="description" placeholder="e.g., Coffee, Groceries">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Round-Up Option</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="roundup" value="10" checked>
+                                <span>Nearest $10</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="roundup" value="100">
+                                <span>Nearest $100</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="spendBtn" class="btn-primary">💳 Spend Money</button>
+                </div>
+
+                <!-- Transaction Preview -->
+                <div id="transactionPreview" class="transaction-preview hidden">
+                    <h4>Transaction Preview</h4>
+                    <div class="preview-details">
+                        <div class="preview-row">
+                            <span>Spent Amount:</span>
+                            <span id="previewSpent">$0.00</span>
+                        </div>
+                        <div class="preview-row">
+                            <span>Rounded To:</span>
+                            <span id="previewRounded">$0.00</span>
+                        </div>
+                        <div class="preview-row highlight">
+                            <span>Spare Change:</span>
+                            <span id="previewSpareChange">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h2>Transaction History</h2>
+                    <button id="clearHistoryBtn" class="btn-secondary">Clear History</button>
+                </div>
+                <div id="transactionHistory" class="transaction-list">
+                    <p class="empty-state">No transactions yet. Start spending to see your savings grow! 🚀</p>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-section">
+                <h2>Savings Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalTransactions">0</div>
+                        <div class="stat-label">Total Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSpent">$0.00</div>
+                        <div class="stat-label">Total Spent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSaved">$0.00</div>
+                        <div class="stat-label">Total Saved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgRoundup">$0.00</div>
+                        <div class="stat-label">Avg Round-Up</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
